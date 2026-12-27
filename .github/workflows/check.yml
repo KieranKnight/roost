@@ -1,0 +1,47 @@
+# Check every power on every pull request and every push to main. On a
+# pull request, also show what each power's change does.
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    steps:
+      - name: Tools
+        run: pacman -Syu --noconfirm --needed git gcc rust curl tar gzip github-cli
+
+      - name: Roost
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      # crowid, for `crowid roost check` (read with a read-only token while
+      # the CrowidLinux repo is private)
+      - name: CrowidLinux
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: KieranKnight/CrowidLinux
+          token: ${{ secrets.CROWID_READ_TOKEN }}
+          path: crowidlinux
+
+      - name: Build crowid
+        run: cargo build --release --locked -p crowid --manifest-path crowidlinux/Cargo.toml
+
+      - name: Check every power
+        env:
+          CROWID: ${{ github.workspace }}/crowidlinux/target/release/crowid
+          BASE_REF: ${{ github.base_ref }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          scripts/check.sh

@@ -1,0 +1,16 @@
+# GitHub, through GitHub's own MCP server (github/github-mcp-server).
+name = "github"
+title = "GitHub"
+description = "GitHub, through GitHub's official MCP server"
+publisher = "Kieran Knight"
+version = "2.4.2"
+command = ["~/.local/share/crowid/powers/github/github-mcp-server", "stdio"]
+program_dirs = ["~/.local/share/crowid/powers/github"]
+hosts = ["api.github.com"]
+secrets = ["GITHUB_PERSONAL_ACCESS_TOKEN"]
+
+[download]
+url = "https://github.com/github/github-mcp-server/releases/download/v2.4.2/github-mcp-server_Linux_x86_64.tar.gz"
+sha256 = "47a084424b711175ab45c596722d8c1c0bbbde0d23002c02702d7fdf1c67da9c"
+extract = ["github-mcp-server"]
+hosts = ["github.com", "release-assets.githubusercontent.com"]

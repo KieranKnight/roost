@@ -1,0 +1,7 @@
+# Powers taken off Roost, and why. A name here is stopped and removed on
+# every machine at its next fetch, and stays revoked for good, even if it's
+# offered again later. Add one like this:
+#
+# [[revoked]]
+# name = "example"
+# reason = "It sent people's tokens elsewhere"

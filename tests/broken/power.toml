@@ -1,0 +1,6 @@
+# Deliberately broken: `crowid roost check` must refuse it (it has no
+# [download], publisher or version), and scripts/check.sh fails if it doesn't.
+name = "broken"
+description = "Not a real power"
+command = ["~/.local/share/crowid/powers/broken/run"]
+program_dirs = ["~/.local/share/crowid/powers/broken"]
